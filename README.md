@@ -1,54 +1,56 @@
 # Web to Markdown
 
-通用网站内容抓取工具，自动将网页转换为本地 Markdown 文件。
+[中文](README_zh.md)
 
-## 安装
+A general-purpose crawler that converts web pages to local Markdown files. Supports auto-detection of content areas, multiple crawl modes, and pluggable content processors.
+
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 快速开始
+## Quick Start
 
 ```bash
-# 抓取单个页面（自动检测内容区域）
+# Single page (auto-detect content)
 python crawler.py https://example.com/doc.html
 
-# 交互模式（运行后粘贴网址）
+# Interactive mode (paste URL after running)
 python crawler.py
 ```
 
-## 四种爬取模式
+## Crawl Modes
 
-| 模式 | 说明 | 示例 |
-|------|------|------|
-| `single` | 只抓取给定 URL | `python crawler.py URL` |
-| `nav` | 从导航/侧边栏发现所有页面 | `python crawler.py URL -m nav` |
-| `recursive` | BFS 递归爬取，按深度限制 | `python crawler.py URL -m recursive -d 2` |
-| `sitemap` | 通过 sitemap.xml 发现页面 | `python crawler.py URL -m sitemap` |
+| Mode | Description | Example |
+|------|-------------|---------|
+| `single` | One URL only | `python crawler.py URL` |
+| `nav` | Discover pages from sidebar/navigation | `python crawler.py URL -m nav` |
+| `recursive` | BFS crawl with depth limit | `python crawler.py URL -m recursive -d 2` |
+| `sitemap` | Discover via sitemap.xml | `python crawler.py URL -m sitemap` |
 
-## 常用选项
+## Common Options
 
 ```bash
-# 指定内容选择器
+# Specify content selector
 python crawler.py URL -s ".article-content"
 
-# 过滤 URL
+# Filter URLs
 python crawler.py URL -m recursive -i "*/docs/*" -e "*/draft/*"
 
-# 预览（不下载）
+# Dry run (preview only)
 python crawler.py URL -m recursive --dry-run
 
-# 不生成 YAML 头
+# Skip YAML front matter
 python crawler.py URL --no-frontmatter
 
-# 自定义处理器
+# Custom processor plugin
 python crawler.py URL -p my_module:MyProcessor
 ```
 
-生成的文件保存在 `output/` 目录下，按 URL 路径镜像组织。
+Output is saved to `output/`, mirroring the URL path structure.
 
-## 依赖
+## Dependencies
 
 - Python 3.9+
 - requests
