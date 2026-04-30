@@ -1,0 +1,4 @@
+requests>=2.32
+beautifulsoup4>=4.14
+markdownify>=1.2
+lxml>=5.0
